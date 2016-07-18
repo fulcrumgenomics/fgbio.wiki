@@ -28,10 +28,16 @@ Create `.sbt/0.13/sonatype.sbt` with your credentials as described here: https:/
 
 ## Perform the release
 
+(1) Remove the snapshot version.
+
+(2) Perform the release 
+
 ```sbt
 sbt publishSigned
 sbt sonatypeRelease
 ```
+
+(3) Bump the version number and add `-SNAPSHOT`.
 
 Please note that `sbt sonatypeRelease` does the following:
 
