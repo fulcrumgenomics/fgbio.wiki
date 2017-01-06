@@ -14,10 +14,6 @@ Add the following to your `~/.sbt/0.13/plugins/gpg.sbt` file:
 
 ```scala
 addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.0.0")
-
-useGpg := true
-gpgCommand := "/usr/local/bin/gpg"
-pgpSecretRing := file("/path/to/home/.gnupg/secring.gpg")
 ```
 
 Modify `gpgCommand` and `pgpSecretRing` as necessary.  You may need to install `gpg` (Mac: `brew install gpg`).
