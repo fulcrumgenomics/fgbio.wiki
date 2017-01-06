@@ -35,7 +35,7 @@ sbt publishSigned
 sbt sonatypeRelease
 ```
 
-(4) Bump the version number and add `-SNAPSHOT`.
+(4) Bump the version number and add `-SNAPSHOT`.  Do so for any dependencies which we want to use the snapshot version, in particular `dagr`.
 
 Please note that `sbt sonatypeRelease` does the following:
 
