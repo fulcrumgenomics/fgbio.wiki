@@ -30,14 +30,16 @@ Create `.sbt/0.13/sonatype.sbt` with your credentials as described here: https:/
 
 (1) Remove the snapshot version and perform a commit.
 
-(2) Perform the release 
+(2) Verify that all dependencies are on a release version, in particular `dagr`.
+
+(3) Perform the release 
 
 ```sbt
 sbt publishSigned
 sbt sonatypeRelease
 ```
 
-(3) Bump the version number and add `-SNAPSHOT`.
+(4) Bump the version number and add `-SNAPSHOT`.
 
 Please note that `sbt sonatypeRelease` does the following:
 
