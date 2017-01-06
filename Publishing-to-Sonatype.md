@@ -28,7 +28,7 @@ Create `.sbt/0.13/sonatype.sbt` with your credentials as described here: https:/
 
 ## Perform the release
 
-(1) Remove the snapshot version.
+(1) Remove the snapshot version and perform a commit.
 
 (2) Perform the release 
 
