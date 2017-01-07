@@ -43,3 +43,5 @@ Please note that `sbt sonatypeRelease` does the following:
 sbt sonatypeClose
 sbt sonatypePromote
 ```             
+
+(5) Add a release on github: https://github.com/fulcrumgenomics/fgbio/releases
