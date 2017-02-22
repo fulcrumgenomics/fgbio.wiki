@@ -16,7 +16,7 @@ Add the following to your `~/.sbt/0.13/plugins/gpg.sbt` file:
 addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.0.0")
 ```
 
-Modify `gpgCommand` and `pgpSecretRing` as necessary.  You may need to install `gpg` (Mac: `brew install gpg`).
+If you do not currently have gpg installed you may need to install it (on Mac: `brew install gpg`).  Once installed you'll need to generate a key with `gpg --gen-key`.  After generating a key run `gpg --export --armor` and upload the key to http://pgp.mit.edu/ .
 
 ### Set up your Sonatype credentials
 
