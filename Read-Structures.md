@@ -1,4 +1,4 @@
-In fgbio, and also in [Picard](https://broadinstitute.github.io/picard/) a _Read Structure_ refers to a String that describes how the bases in a sequencing run should be allocated into logical reads.  It serves a similar purpose to the `--use-bases-mask` in Illumina's bcltofastq `software`, but provides some additional capabilities.
+In fgbio, and also in [Picard](https://broadinstitute.github.io/picard/), a _Read Structure_ refers to a String that describes how the bases in a sequencing run should be allocated into logical reads.  It serves a similar purpose to the `--use-bases-mask` in Illumina's bcltofastq `software`, but provides some additional capabilities.
 
 A _Read Structure_ is a sequence of `<number><operator>` pairs or _segments_ where, optionally, the last segment in the string is allowed to use `+` instead of a number for it's length.  The `+` means translates to _whatever bases are left after the other segments are processed_ and can be thought of as meaning `[0..infinity]`.
 
@@ -6,7 +6,7 @@ _Read Structures_ are most commonly used in tools that convert from sequencer ou
 * `DemuxFastqs` in fgbio to demultiplex a set of multi-sample fastq files and optionally extract UMIs
 * `FastqToBam` in fgbio to convert from fastq to BAM while preserving sample barcode and UMI information
 * `ExtractUmisFromBam` in fgbio which re-writes a BAM file with UMI sequences extracted from the reads and placed into tags
-* `IlluminaBasecallsToSam` in Picard which processes BCLs and related files in an Illumina run folder and creates BAMs
+* `IlluminaBasecallsToSam` and `IlluminaBasecallsToFastq`in Picard both which processes BCLs and related files in an Illumina run folder and creates BAMs or FASTQs respectively
 
 ## Operators
 Four kinds of operator are supported:
