@@ -1,6 +1,6 @@
 In fgbio, and also in [Picard](https://broadinstitute.github.io/picard/), a _Read Structure_ refers to a String that describes how the bases in a sequencing run should be allocated into logical reads.  It serves a similar purpose to the `--use-bases-mask` in Illumina's bcltofastq `software`, but provides some additional capabilities.
 
-A _Read Structure_ is a sequence of `<number><operator>` pairs or _segments_ where, optionally, the last segment in the string is allowed to use `+` instead of a number for it's length.  The `+` means translates to _whatever bases are left after the other segments are processed_ and can be thought of as meaning `[0..infinity]`.
+A _Read Structure_ is a sequence of `<number><operator>` pairs or _segments_ where, optionally, the last segment in the string is allowed to use `+` instead of a number for its length.  The `+` means translates to _whatever bases are left after the other segments are processed_ and can be thought of as meaning `[0..infinity]`.
 
 _Read Structures_ are most commonly used in tools that convert from sequencer output formats (e.g. fastq files, BCLs) to downstream formats like SAM/BAM/CRAM, and in tools that process SAM/BAM/CRAM to extract non-template bases from the reads.  Examples include:
 * `DemuxFastqs` in fgbio to demultiplex a set of multi-sample fastq files and optionally extract UMIs
