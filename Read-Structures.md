@@ -6,7 +6,7 @@ _Read Structures_ are most commonly used in tools that convert from sequencer ou
 * `DemuxFastqs` in fgbio to demultiplex a set of multi-sample fastq files and optionally extract UMIs
 * `FastqToBam` in fgbio to convert from fastq to BAM while preserving sample barcode and UMI information
 * `ExtractUmisFromBam` in fgbio which re-writes a BAM file with UMI sequences extracted from the reads and placed into tags
-* `IlluminaBasecallsToSam` and `IlluminaBasecallsToFastq`in Picard both which processes BCLs and related files in an Illumina run folder and creates BAMs or FASTQs respectively
+* `IlluminaBasecallsToSam` and `IlluminaBasecallsToFastq`in Picard both of which process BCLs and related files in an Illumina run folder and create BAMs or FASTQs respectively
 
 ## Operators
 Four kinds of operator are supported:
