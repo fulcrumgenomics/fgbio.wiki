@@ -31,7 +31,7 @@ Create `.sbt/0.13/sonatype.sbt` with your credentials as described here: https:/
 (3) Perform the release 
 
 ```sbt
-sbt publishSigned
+sbt +publishSigned
 sbt sonatypeRelease
 ```
 
