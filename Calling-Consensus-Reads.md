@@ -6,8 +6,8 @@ source molecule.  The likelihood model consists of three major steps:
 <!---toc start-->
 
 1. [Adjusting the input base qualities](#adjusting-the-input-base-qualities)
-* [Computing the maximum posterior probability base quality](#computing-the-maximum-posterior-probability-base-quality)
-* [Adjusting the output consensus base quality](#adjusting-the-output-consensus-base-quality)
+2. [Computing the maximum posterior probability base quality](#computing-the-maximum-posterior-probability-base-quality)
+3. [Adjusting the output consensus base quality](#adjusting-the-output-consensus-base-quality)
 
 <!---toc end-->
 
