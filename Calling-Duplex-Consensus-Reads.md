@@ -71,3 +71,15 @@ To handle this we create groups of reads who's alignments are compatible with on
 three groups would be created: (1,2,3,6), (4,6) and (5,6), and the first group selected.
 
 This process is performed independently on `A1`+`B2` and `B1`+`A2` reads.
+
+### Calling Single-Strand Consensus Reads
+
+The penultimate step is to generate four single-strand consensus reads, one for each group of reads: `A1`, `A2`, `B1`, `B2`.  This is done by feeding the raw reads for each group through the vanilla consensus calling process as documented [here](Calling-Consensus-Reads).
+
+### Calling Double-Stranded Consensus Reads
+
+The final step is generation of the R1 and R2 duplex consensus reads.  This is done very simply on a base by base basis by merging the appropriate `A` read with the appropriate `B` read as follows:
+
+1. If the bases agree between `A` and `B` reads, the resulting quality score is simply `Q(A) + Q(B)`
+2. If the bases disagree between `A` and `B` reads and the quality scores differ, the resulting base is the base with the higher quality score, and the resulting quality score is `Q(higher) - Q(lower)`.
+3. If the bases disagree and have identical quality the base is arbitrarily the base from `A` and the quality score is 2 (the minimum Phred quality score).
