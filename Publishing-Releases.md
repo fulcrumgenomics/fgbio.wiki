@@ -51,7 +51,8 @@ sbt sonatypePromote
 1. Run the `run_metrics_doclet.sh` script to generate `target/metrics.md`
 2. Run `java -cp target/scala-2.12/fgbio-{version}.jar com.fulcrumgenomics.internal.InternalTools BuildToolDocs -o /tmp/docs.{version}`
 3. Checkout the `gh-pages` branch of the repository
-4. Copy `target/metrics.md` to `metrics/{version}/index.md`
+4. Copy `target/metrics.md` to `metrics/{version}/index.md` (you will need to `mkdir metrics/{version}`)
 5. Copy (recursively) `/tmp/docs.{version}` to `tools/{version}`
 6. In each of the `tools` and `metrics` directories delete the `latest` symlink and re-create it using a _relative_ link to the new version.  E.g. `cd tools && rm latest && ln -s {version} latest && cd ..`.
-7. Commit the changes to the documentation and `git push` the gh-pages branch.
+7. Add the new files to git.  E.g. `git add tools/{version} mertrics/{version}`.
+8. Commit the changes to the documentation and `git push` the gh-pages branch.
