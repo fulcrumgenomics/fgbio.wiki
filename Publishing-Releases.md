@@ -55,4 +55,5 @@ sbt sonatypePromote
 5. Copy (recursively) `/tmp/docs.{version}` to `tools/{version}`
 6. In each of the `tools` and `metrics` directories delete the `latest` symlink and re-create it using a _relative_ link to the new version.  E.g. `cd tools && rm latest && ln -s {version} latest && cd ..`.
 7. Add the new files to git.  E.g. `git add tools/{version} mertrics/{version}`.
-8. Commit the changes to the documentation and `git push` the gh-pages branch.
+8. Edit the `index.md` file to change the JAR version (ex. `0.1.4` to `0.2.0`).
+9. Commit the changes to the documentation and `git push` the gh-pages branch.
