@@ -44,11 +44,14 @@ The following handful of example attempt to describe the recommended way to desc
 The formal grammar for Read Structures supported by fgbio is as follows:
 
 ```
-<read-structure>  ::= {<operator> <fixed-length>} <operator><any-length> 
-<operator>        ::= "T" / "B" / "M" / "S"
-<fixed-length>    ::= <non-zero-digit>{<digit>}
-<variable-length> ::= "+"
-<any-length>      ::= <fixed-length> / <variable-length>
-<non-zero-digit>  ::= "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-<digit>           ::= "0" / <non-zero-digit>
+<read-structure>     ::= <fixed-structure> <variable-segment>
+<fixed-structure>    ::= "" | <fixed-length> <operator> <fixed-structure>
+<variable-segment>   ::= "" | <variable-length> <operator>
+<segment>            ::= <any-length><operator>
+<operator>           ::= "T" | "B" | "M" | "S"
+<fixed-length>       ::= <non-zero-digit>{<digit>}
+<variable-length>    ::= "+"
+<any-length>         ::= <fixed-length> / <variable-length>
+<non-zero-digit>     ::= "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+<digit>              ::= "0" | <non-zero-digit>
 ```
