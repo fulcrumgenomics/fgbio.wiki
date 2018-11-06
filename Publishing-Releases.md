@@ -13,7 +13,7 @@ See: http://www.scala-sbt.org/sbt-pgp/
 Add the following to your `~/.sbt/1.0/plugins/gpg.sbt` file:
 
 ```scala
-addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.0.0")
+addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.1.1")
 ```
 
 If you do not currently have gpg installed you may need to install it (on Mac: `brew install gpg`).  Once installed you'll need to generate a key with `gpg --gen-key`.  After generating a key run `gpg --export --armor` and upload the key to http://pgp.mit.edu/ .
