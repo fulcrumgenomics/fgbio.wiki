@@ -2,7 +2,7 @@
 
 ## Required Reading
 
-See: http://www.scala-sbt.org/0.13/docs/Using-Sonatype.html
+See: http://www.scala-sbt.org/1.0/docs/Using-Sonatype.html
 
 ## Requirements 
 
@@ -10,7 +10,7 @@ See: http://www.scala-sbt.org/0.13/docs/Using-Sonatype.html
 
 See: http://www.scala-sbt.org/sbt-pgp/
 
-Add the following to your `~/.sbt/0.13/plugins/gpg.sbt` file:
+Add the following to your `~/.sbt/1.0/plugins/gpg.sbt` file:
 
 ```scala
 addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.0.0")
@@ -20,7 +20,7 @@ If you do not currently have gpg installed you may need to install it (on Mac: `
 
 ### Set up your Sonatype credentials
 
-Create `.sbt/0.13/sonatype.sbt` with your credentials as described here: https://github.com/xerial/sbt-sonatype
+Create `.sbt/1.0/sonatype.sbt` with your credentials as described here: https://github.com/xerial/sbt-sonatype
 
 ## Perform the release
 
