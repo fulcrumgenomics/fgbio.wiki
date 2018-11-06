@@ -1,26 +1,10 @@
 # Publishing to Sonatype
 
-## Required Reading
-
-See: http://www.scala-sbt.org/1.0/docs/Using-Sonatype.html
-
 ## Requirements 
 
-### Set up PGP
+### Set up PGP and your Sonatype Credentials
 
-See: http://www.scala-sbt.org/sbt-pgp/
-
-Add the following to your `~/.sbt/1.0/plugins/gpg.sbt` file:
-
-```scala
-addSbtPlugin("com.jsuereth" % "sbt-pgp" % "1.1.1")
-```
-
-If you do not currently have gpg installed you may need to install it (on Mac: `brew install gpg`).  Once installed you'll need to generate a key with `gpg --gen-key`.  After generating a key run `gpg --export --armor` and upload the key to http://pgp.mit.edu/ .
-
-### Set up your Sonatype credentials
-
-Create `.sbt/1.0/sonatype.sbt` with your credentials as described here: https://github.com/xerial/sbt-sonatype
+See: https://www.scala-sbt.org/1.0/docs/Using-Sonatype.html
 
 ## Perform the release
 
