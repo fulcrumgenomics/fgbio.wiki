@@ -41,8 +41,8 @@ Bioconda **should** auto-detect version changes.
 ## Update Documentation on the GitHub Pages site
 
 1. Run the `run_metrics_doclet.sh` script to generate `target/metrics.md`
-2. Run `java -cp target/scala-2.12/fgbio-{version}.jar com.fulcrumgenomics.internal.InternalTools BuildToolDocs -o /tmp/docs.{version}`
-3. Checkout the `gh-pages` branch of the repository
+2. Run `java -cp target/scala-2.13/fgbio-{version}.jar com.fulcrumgenomics.internal.InternalTools BuildToolDocs -o /tmp/docs.{version}`
+3. Checkout the `gh-pages` branch of the repository and make sure it's up-to-date (i.e `git checkout -b gh-pages origin/gh-pages && git pull --ff-only origin gh-pages`)
 4. Copy `target/metrics.md` to `metrics/{version}/index.md` (you will need to `mkdir metrics/{version}`)
 5. Copy (recursively) `/tmp/docs.{version}` to `tools/{version}`
 6. In each of the `tools` and `metrics` directories delete the `latest` symlink and re-create it using a _relative_ link to the new version.  E.g. `cd tools && rm latest && ln -s {version} latest && cd ..`.
