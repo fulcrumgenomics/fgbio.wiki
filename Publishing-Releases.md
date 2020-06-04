@@ -30,6 +30,14 @@ sbt sonatypePromote
 
 (5) Add a release on github: https://github.com/fulcrumgenomics/fgbio/releases
 
+Make sure to run `sbt assembly` and add the release-version assembly-JAR (ex. `fgbio-x.y.z.jar`) to the release.
+
+(6) Update Bioconda
+
+Bioconda **should** auto-detect version changes.
+
+(7) Update GitHub Pages site (see [below](#update-documentation-on-the-github-pages-site))
+
 ## Update Documentation on the GitHub Pages site
 
 1. Run the `run_metrics_doclet.sh` script to generate `target/metrics.md`
