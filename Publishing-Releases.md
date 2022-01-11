@@ -2,9 +2,15 @@
 
 ## Requirements 
 
-### Set up PGP and your Sonatype Credentials
+### Set up GPG and your Sonatype Credentials
 
 See: https://www.scala-sbt.org/1.0/docs/Using-Sonatype.html
+
+You may need to run the following before using GPG:
+
+```console
+export GPG_TTY=$(tty)
+```
 
 ## Perform the release
 
