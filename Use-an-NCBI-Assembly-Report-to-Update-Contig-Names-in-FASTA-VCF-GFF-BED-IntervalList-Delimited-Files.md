@@ -1,3 +1,5 @@
+Want to change the contig names (e.g. to UCSC's names) in your FASTA, use `fgbio`!
+
 
 1. Download an NCBI assembly report.  For example, [the assembly report for GRCh38.p14](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_assembly_report.txt):
 
