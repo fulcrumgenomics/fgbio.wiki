@@ -51,7 +51,7 @@ Notice the alternate contig names in the `AN` tag (as per the SAM spec).  Lower 
 samtools faidx GCA_000001405.29_GRCh38.p14_genomic.fna
 ```
 
-5. Update the FASTA with [`fgbio UpdateFastaContigNames](http://fulcrumgenomics.github.io/fgbio/tools/latest/UpdateFastaContigNames.html)
+5. Update the FASTA with [`fgbio UpdateFastaContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/UpdateFastaContigNames.html)
 
 Below we use `--skip-missing` to skip outputting contigs in the input FASTA that are not in our input sequence dictionary, which is required because we did not select all the contigs from the assembly report in step (2).  The `--sort-by-dict` option is useful if you want to change the order of the contigs in the sequence dictionary before running this step (some folks like Mitochondria first, who can say).
 
