@@ -16,7 +16,7 @@ gunzip GCA_000001405.29_GRCh38.p14_genomic.fna.gz
 
 3. Create a sequence dictionary with contig aliases from (1) with [`fgbio CollectAlternateContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/CollectAlternateContigNames.html):
 
-The sequencing dictionary is just a SAM file header!  Use the `--primary` argument to specify the column in the assembly report to use as the primary contig names.  Use `--alternates` to specify the names of other columns to use as alternate contig names (aliases).  Use `--sequence-roles` to define _which_ contig types you want to include. Make sure to name the output by replacing the FASTA file extension (e.g. `.fna`/`.fa`/`.fasta`) with `.dict`.
+The sequencing dictionary is just a SAM file header!  Use the `--primary` argument to specify the column in the assembly report to use as the primary contig names.  Use `--alternates` to specify the names of other columns to use as alternate contig names (aliases).  Use `--sequence-roles` to define _which_ contig types you want to include.
 
 ```console
 fgbio CollectAlternateContigNames \
@@ -63,7 +63,13 @@ fgbio UpdateFastaContigNames \
   --sort-by-dict true \
   --skip-missing
 ```
+6. Rename/copy the sequence dictionary in to place, and index the output FASTA:
 
-6. Update other file types with the `fgbio Update*ContigNames` tools:
+```console
+cp -v GCA_000001405.29_GRCh38.p14_assembly_report.dict GRCh38.p14_genomic.dict
+samtools faidx GRCh38.p14_genomic.fna
+```
+
+7. Update other file types with the `fgbio Update*ContigNames` tools:
 
 In particular, the [`fgbio UpdateDelimitedFileContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/UpdateDelimitedFileContigNames.html) tool can update any delimited file (e.g. BED file).
