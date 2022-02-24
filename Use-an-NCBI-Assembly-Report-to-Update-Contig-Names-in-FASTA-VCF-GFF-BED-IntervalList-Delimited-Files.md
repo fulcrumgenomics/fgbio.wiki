@@ -1,11 +1,11 @@
 
-1. Download an NCBI assembly report.  For example, [the assembly report for GRCh38.p14](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_assembly_report.txt).
+1. Download an NCBI assembly report.  For example, [the assembly report for GRCh38.p14](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_assembly_report.txt):
 
 ```console
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_assembly_report.txt
 ```
 
-2. Download the corresponding FASTA. For example, [the FASTA for GRCh38.p14](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_genomic.fna.gz)
+2. Download the corresponding FASTA. For example, [the FASTA for GRCh38.p14](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_GRCh38.p14/GCA_000001405.29_GRCh38.p14_genomic.fna.gz):
 
 Don't forget to also de-compress (`gunzip`) it!
 
@@ -14,7 +14,7 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/001/405/GCA_000001405.29_G
 gunzip GCA_000001405.29_GRCh38.p14_genomic.fna.gz
 ```
 
-3. Create a sequence dictionary with contig aliases from (1) with [`fgbio CollectAlternateContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/CollectAlternateContigNames.html)
+3. Create a sequence dictionary with contig aliases from (1) with [`fgbio CollectAlternateContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/CollectAlternateContigNames.html):
 
 The sequencing dictionary is just a SAM file header!  Use the `--primary` argument to specify the column in the assembly report to use as the primary contig names.  Use `--alternates` to specify the names of other columns to use as alternate contig names (aliases).  Use `--sequence-roles` to define _which_ contig types you want to include. Make sure to name the output by replacing the FASTA file extension (e.g. `.fna`/`.fa`/`.fasta`) with `.dict`.
 
@@ -45,13 +45,13 @@ $ head GCA_000001405.29_GRCh38.p14_assembly_report.dict
 
 Notice the alternate contig names in the `AN` tag (as per the SAM spec).  Lower case tags contain additional information about each contig.
 
-4. Index the FASTA with `samtools faidx`
+4. Index the FASTA with `samtools faidx`:
 
 ```console
 samtools faidx GCA_000001405.29_GRCh38.p14_genomic.fna
 ```
 
-5. Update the FASTA with [`fgbio UpdateFastaContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/UpdateFastaContigNames.html)
+5. Update the FASTA with [`fgbio UpdateFastaContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/UpdateFastaContigNames.html):
 
 Below we use `--skip-missing` to skip outputting contigs in the input FASTA that are not in our input sequence dictionary, which is required because we did not select all the contigs from the assembly report in step (2).  The `--sort-by-dict` option is useful if you want to change the order of the contigs in the sequence dictionary before running this step (some folks like Mitochondria first, who can say).
 
@@ -64,6 +64,6 @@ fgbio UpdateFastaContigNames \
   --skip-missing
 ```
 
-6. Update other file types with the `fgbio Update*ContigNames` tools.
+6. Update other file types with the `fgbio Update*ContigNames` tools:
 
 In particular, the [`fgbio UpdateDelimitedFileContigNames`](http://fulcrumgenomics.github.io/fgbio/tools/latest/UpdateDelimitedFileContigNames.html) tool can update any delimited file (e.g. BED file).
