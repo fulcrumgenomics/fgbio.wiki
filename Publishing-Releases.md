@@ -4,7 +4,14 @@
 
 ### Set up GPG and your Sonatype Credentials
 
-See: https://www.scala-sbt.org/1.0/docs/Using-Sonatype.html
+See: https://www.scala-sbt.org/1.x/docs/Using-Sonatype.html
+
+The simplest way to setup your Sonatype credentials before doing a release is just:
+
+```
+export SONATYPE_USER=...
+export SONATYPE_PASS=xxx
+```
 
 You may need to run the following before using GPG:
 
