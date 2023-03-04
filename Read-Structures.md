@@ -11,7 +11,7 @@ _**NEW: Validate your read structures using [this online tool](https://fulcrumge
 
 ## Overview
 
-In fgbio, and also in [Picard](https://broadinstitute.github.io/picard/), a _Read Structure_ refers to a String that describes how the bases in a sequencing run should be allocated into logical reads.  It serves a similar purpose to the `--use-bases-mask` in Illumina's bcltofastq `software`, but provides some additional capabilities.
+In fgbio, [fqtk](https://github.com/fulcrumgenomics/fqtk), [sgdemux](https://github.com/Singular-Genomics/singular-demux), and also in [Picard](https://broadinstitute.github.io/picard/), a _Read Structure_ refers to a String that describes how the bases in a sequencing run should be allocated into logical reads.  It serves a similar purpose to the `--use-bases-mask` in Illumina's bcltofastq `software`, but provides some additional capabilities.
 
 A _Read Structure_ is a sequence of `<number><operator>` pairs or _segments_ where, optionally, the last segment in the string is allowed to use `+` instead of a number for its length.  The `+` means translates to _whatever bases are left after the other segments are processed_ and can be thought of as meaning `[0..infinity]`.
 
