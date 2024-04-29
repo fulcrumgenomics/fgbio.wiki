@@ -1,5 +1,7 @@
 The following is meant as a developer note on some conventions that relate raw reads to molecular identifiers, and single strand consensus reads to duplex consensus reads.
 
+Please see the [`CallDuplexConsensusReads`](https://fulcrumgenomics.github.io/fgbio/tools/latest/CallDuplexConsensusReads.html) tool for additional information.
+
 ### Top and Bottom Strand for Raw Reads
 
 `GroupReadsByUmi` will assign the same molecular ID to raw reads from the same source molecule, with trailing `/A` and `/B` based on which "strand" they belong (top or bottom, AB or BA).  By **convention**, the `/A` raw reads will be those where the 5' unclipped position of read one (of the pair) is less than or equal to the 5' unclipped position of read two (of the pair).  The 5' unclipped position is relative to sequencing order, not the strand of the reference genome.
