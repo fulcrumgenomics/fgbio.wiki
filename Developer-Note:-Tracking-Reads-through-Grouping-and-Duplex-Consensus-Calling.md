@@ -42,4 +42,4 @@ Contains SAM tags for single-strand and duplex consensus reads, when available.
 | per-base-quals        | aq  | bq  | quals
 
 The second letter in the tag is lower case if it is per-base, upper case if it is per-read.
-Please see the [source Consensus Tags](https://github.com/fulcrumgenomics/fgbio/blob/master/src/main/scala/com/fulcrumgenomics/umi/ConsensusTags.scala) for more information.
+Please see the [`CallDuplexConsensusReads`](https://fulcrumgenomics.github.io/fgbio/tools/latest/CallDuplexConsensusReads.html) tool and  [source Consensus Tags code](https://github.com/fulcrumgenomics/fgbio/blob/master/src/main/scala/com/fulcrumgenomics/umi/ConsensusTags.scala) for more information.
