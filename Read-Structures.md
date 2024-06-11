@@ -44,8 +44,8 @@ The following handful of example attempt to describe the recommended way to desc
   * `75T8B75T`
   * [`+T`, `8B`, `+T`]
 * A 2x150bp paired end run with an 8bp I1 index read and an inline 6bp UMI in read 1:
-  * `8M142T8B150T`
-  * [`8M+T`, `8B`, `+T`]
+  * `6M142T8B150T`
+  * [`6M+T`, `8B`, `+T`]
 * A 2x150bp duplex sequencing run with dual sample-barcoding (I1 and I2) and both a 10bp UMI and 5bp monotemplate at the start of both R1 and R2:
   * `10M5S135T8B8B10M5S135T`
   * [`10M5S+T`, `8B`, `8B`, `10M5S+T`]
