@@ -35,7 +35,7 @@ Four kinds of operator are supported:
 * Adjacent segments may use the same operator. E.g. if two sample indices are ligated onto a molecule separately such that they are adjacent, a structure of `6B6B+T` is perfectly acceptable.
 
 ## Examples
-The following handful of example attempt to describe the recommended way to describe a sequencing run in two different ways.  Firstly as a single Read Structure for the entire run as you might use with `IlluminaBasecallsToSam`, and secondly as a set of read structures that would map one-to-one with the physical reads after fastq-conversion and optionally adapter trimming (which will create variable length reads):
+The following handful of examples attempt to describe the recommended way to describe a sequencing run in two different ways.  Firstly as a single Read Structure for the entire run as you might use with `IlluminaBasecallsToSam`, and secondly as a set of Read Structures that would map one-to-one with the physical reads after fastq-conversion and optionally adapter trimming (which will create variable length reads):
 
 * A simple 2x150bp paired end run with no sample or molecular indices:
   * `150T150T`
