@@ -4,7 +4,7 @@
 
 ### Set up GPG and your Sonatype Credentials
 
-See: https://www.scala-sbt.org/1.x/docs/Using-Sonatype.html
+Set up an access token at https://central.sonatype.com/ to use with the username and password below.
 
 The simplest way to setup your Sonatype credentials before doing a release is just:
 
