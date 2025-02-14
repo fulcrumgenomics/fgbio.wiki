@@ -83,3 +83,24 @@ The final step is generation of the R1 and R2 duplex consensus reads.  This is d
 1. If the bases agree between `A` and `B` reads, the resulting quality score is simply `Q(A) + Q(B)`
 2. If the bases disagree between `A` and `B` reads and the quality scores differ, the resulting base is the base with the higher quality score, and the resulting quality score is `Q(higher) - Q(lower)`.
 3. If the bases disagree and have identical quality the base is arbitrarily the base from `A` and the quality score is 2 (the minimum Phred quality score).
+
+### The min-reads command line option
+
+
+#### Single-strand Consensus Calling
+
+For single-strand consensus reads with `CallMolecularConsensusReads` and `FilterConsensusReads`, a single value should be supplied.
+
+#### Duplex Consensus Calling
+
+For duplex consensus reads with `CallDuplexConsensusReads` and `FilterConsensusReads`, one, two, or three values may be supplied.
+In each case if fewer than three values are supplied, the last value is repeated (i.e. `80 40` -> `80 40 40`
+and `0.1` -> `0.1 0.1 0.1`.  The first value applies to the final consensus read, the second value to one
+single-strand consensus, and the last value to the other single-strand consensus. It is required that if
+values two and three differ, the _more stringent value comes earlier_.
+
+For example, `--min-reads 7 3 1` will require that:
+
+1. at least seven raw reads support the final duplex consensus reads across both single-strand consensuses.
+2. at least three raw reads support the single-strand consensus with most number of support reads.
+3. at least one raw read supports the single-strand consensus with the least number of support reads.
