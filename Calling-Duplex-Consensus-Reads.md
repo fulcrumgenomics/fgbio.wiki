@@ -102,5 +102,5 @@ values two and three differ, the _more stringent value comes earlier_.
 For example, `--min-reads 7 3 1` will require that:
 
 1. at least seven raw reads support the final duplex consensus reads across both single-strand consensuses.
-2. at least three raw reads support the single-strand consensus with most number of support reads.
+2. at least three raw reads support the single-strand consensus with the most number of support reads.
 3. at least one raw read supports the single-strand consensus with the least number of support reads.
