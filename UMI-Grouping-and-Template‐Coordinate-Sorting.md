@@ -1,22 +1,30 @@
 # Overview
+[GroupReadsByUmi](https://fulcrumgenomics.github.io/fgbio/tools/latest/GroupReadsByUmi.html) groups reads that appear to have come from the same original molecule by assigning the same Molecular Identifier `MI` tag. `GroupReadsByUmi` relies internally on the template-coordinate sort order.
+
 The following describes:
-1. How raw reads pairs are filtered prior to grouping.
+1. How raw reads and templates are filtered prior to grouping.
 1. How mapping coordinates and UMIs are used to identify and tag reads that originate from the same source molecule. 
 1. The template-coordinate sort order, which facilitates the efficient computation of (2).
 
 ## Filtering reads and templates
-`GroupReadsByUmi` applies filtering of reads and templates to avoid the grouping of reads (and thus creation of consensus reads) from a single original molecule into two or more separate groups. 
+A read is a single sequenced stretch of DNA and a template refers to all reads that share the same QNAME, typically a read pair (R1 and R2) from a single observed fragment.
+| Concept      | Definition                                                                     | Example                            |
+| ------------ | ------------------------------------------------------------------------------ | ---------------------------------- |
+| **Read**     | A single sequenced strand (Read 1 or Read 2)                                   | `@read123/1`                       |
+| **Template** | The full DNA fragment sequenced, typically represented by both reads in a pair | `@read123` includes both /1 and /2 |
 
-All alignments for a template (read pair) are filtered if:
+First the reads and templates are filtered to avoid the grouping of reads (and thus creation of consensus reads) from a single original molecule into two or more separate groups. 
+
+Individual reads are filtered if:
+* Flagged as secondary and `--include-secondary` is false
+* Flagged as supplementary and `--include-supplementary` is false
+
+All records for a template (read pair) are filtered if:
 * All reads for the template are unmapped
 * Any non-secondary, non-supplementary read has mapping quality < `'min-map-q'`
 * R1 and R2 are mapped to different chromosomes and `--allow-inter-contig` is false _(deprecated)_
 * Any UMI sequence contains one or more '`N`' bases
 * `--min-umi-length` is specified and the UMI does not meet the length requirement
-
-Individual reads are filtered if:
-* Flagged as secondary and `--include-secondary` is false
-* Flagged as supplementary and `--include-supplementary` is false
 
 ## Grouping of UMIs
 The grouping of reads from their UMIs is performed by one of four strategies:
@@ -31,7 +39,7 @@ Strategies **edit**, **adjacency**, and **paired** make use of the `--edits` par
 ## Template-Coordinate Sorting
 If the input is not already sorted in template-coordinate order (SO:unsorted GO:query SS:unsorted:template-coordinate), `GroupReadsByUmi` will internally sort the reads before processing.
 
-To avoid this extra sorting step, it is recommended to pre-sort the input using:
+To avoid this extra sorting step, it is recommended to pre-sort the input using [samtools sort](https://www.htslib.org/doc/samtools-sort.html), note that the `MI` tag will not yet be present:
 
   `samtools sort --template-coordinate --threads $(nproc)`
 
@@ -39,7 +47,7 @@ Template-coordinate order sorts reads by:
 1. the earlier unclipped 5' coordinate of the read pair
 1. the higher unclipped 5' coordinate of the read pair
 1. library (from read group)
-1. the unique molecular identifier (MI tag)
+1. the molecular identifier (MI tag if present).
 1. read name
 1. if R1 has the lower coordinates of the pair
 
