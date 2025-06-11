@@ -19,10 +19,9 @@ Individual reads are filtered if:
 * Flagged as secondary and `--include-secondary` is false
 * Flagged as supplementary and `--include-supplementary` is false
 
-All records for a template (read pair) are filtered if:
+All reads for a template (read pair) are filtered if:
 * All reads for the template are unmapped
 * Any non-secondary, non-supplementary read has mapping quality < `'min-map-q'`
-* R1 and R2 are mapped to different chromosomes and `--allow-inter-contig` is false _(deprecated)_
 * Any UMI sequence contains one or more '`N`' bases
 * `--min-umi-length` is specified and the UMI does not meet the length requirement
 
@@ -39,7 +38,7 @@ Strategies **edit**, **adjacency**, and **paired** make use of the `--edits` par
 ## Template-Coordinate Sorting
 If the input is not already sorted in template-coordinate order (SO:unsorted GO:query SS:unsorted:template-coordinate), `GroupReadsByUmi` will internally sort the reads before processing.
 
-To avoid this extra sorting step, it is recommended to pre-sort the input using [samtools sort](https://www.htslib.org/doc/samtools-sort.html), note that the `MI` tag will not yet be present:
+To avoid this extra sorting step, it is recommended to pre-sort the input using [samtools sort](https://www.htslib.org/doc/samtools-sort.html), note that the `MI` tag is part of the sametools sort key but in this case will not yet be present:
 
   `samtools sort --template-coordinate --threads $(nproc)`
 
@@ -47,10 +46,10 @@ Template-coordinate order sorts reads by:
 1. the earlier unclipped 5' coordinate of the read pair
 1. the higher unclipped 5' coordinate of the read pair
 1. library (from read group)
-1. the molecular identifier (MI tag if present).
+1. the molecular identifier (MI tag if present)
 1. read name
 1. if R1 has the lower coordinates of the pair
 
 Reads assigned to templates and grouped together by `GroupReadsByUmi`, having the same MI, will also have the same outer start/stop. Because the 5′ coordinate is strand-aware (based on read orientation) the reads from opposite strands, even with the same UMI and position, will not be in the same template and not grouped together. 
 
-Please see the [Calling Consensus Reads](https://github.com/fulcrumgenomics/fgbio/wiki/Calling-Consensus-Reads) and [`CallDuplexConsensusReads`](https://fulcrumgenomics.github.io/fgbio/tools/latest/CallDuplexConsensusReads.html) tools for additional information.
+Please see the [Calling Consensus Reads](https://github.com/fulcrumgenomics/fgbio/wiki/Calling-Consensus-Reads) and [`CallDuplexConsensusReads`](https://github.com/fulcrumgenomics/fgbio/wiki/Calling-Duplex-Consensus-Reads) tools and the [Best Practices Consensus Pipeline](https://github.com/fulcrumgenomics/fgbio/blob/main/docs/best-practice-consensus-pipeline.md) for additional information.
